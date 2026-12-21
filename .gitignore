@@ -1,0 +1,17 @@
+.env
+.env.*
+*.key
+*.pem
+*.secret
+*.password
+*credentials*
+*replication-password*
+private/
+secrets/
+.vagrant/
+*.vdi
+*.vmdk
+*.ova
+*.iso
+*.part
+__pycache__/

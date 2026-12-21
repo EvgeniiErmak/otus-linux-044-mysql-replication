@@ -1,0 +1,220 @@
+========== 1/10 SYSTEM PRECHECK ==========
+active
+enabled
+mysqld is alive
+active
+enabled
+mysqld is alive
+[OK] Master server ID
+[OK] Replica server ID
+[OK] Master GTID
+[OK] Replica GTID
+[OK] Replica write protection
+Target GTID: 12cdd75e-fd13-11f1-9370-080027440101:1-43
+[001/120] IO=Yes SQL=Yes LAG=0 IO_ERR=0 SQL_ERR=0 Elapsed=0s
+[002/120] IO=Yes SQL=Yes LAG=0 IO_ERR=0 SQL_ERR=0 Elapsed=2s
+[003/120] IO=Yes SQL=Yes LAG=0 IO_ERR=0 SQL_ERR=0 Elapsed=3s
+[OK] Replication recovered automatically
+[OK] Three consecutive healthy checks
+
+========== 2/10 SAVE INITIAL STATE ==========
+[OK] Initial GTID consistency
+Initial GTID: 12cdd75e-fd13-11f1-9370-080027440101:1-43
+Master PID before:  2961
+Replica PID before: 3061
+bet_odds.bookmaker	456574025
+bet_odds.competition	2935051269
+bet_odds.market	1275269089
+bet_odds.odds	2019310135
+bet_odds.outcome	2959389102
+[OK] Initial data integrity verified
+
+========== 3/10 RESTART MASTER MYSQL ==========
+Restarting MySQL on mysql-test-master...
+active
+mysqld is alive
+Master PID before: 2961
+Master PID after:  3594
+[PASS] Master MySQL restarted
+
+========== 4/10 RECOVERY AFTER MASTER RESTART ==========
+Target GTID: 12cdd75e-fd13-11f1-9370-080027440101:1-43
+[001/120] IO=Yes SQL=Yes LAG=0 IO_ERR=0 SQL_ERR=0 Elapsed=0s
+[002/120] IO=Yes SQL=Yes LAG=0 IO_ERR=0 SQL_ERR=0 Elapsed=2s
+[003/120] IO=Yes SQL=Yes LAG=0 IO_ERR=0 SQL_ERR=0 Elapsed=3s
+[OK] Replication recovered automatically
+[OK] Three consecutive healthy checks
+[OK] Master UUID preserved
+[OK] Master GTID preserved
+[PASS] Replication recovered after Master restart
+
+========== 5/10 RESTART REPLICA MYSQL ==========
+Restarting MySQL on mysql-test-replica...
+active
+mysqld is alive
+Replica PID before: 3061
+Replica PID after:  6167
+[PASS] Replica MySQL restarted
+
+========== 6/10 REPLICA AUTOSTART ==========
+Target GTID: 12cdd75e-fd13-11f1-9370-080027440101:1-43
+[001/120] IO=Yes SQL=Yes LAG=0 IO_ERR=0 SQL_ERR=0 Elapsed=0s
+[002/120] IO=Yes SQL=Yes LAG=0 IO_ERR=0 SQL_ERR=0 Elapsed=2s
+[003/120] IO=Yes SQL=Yes LAG=0 IO_ERR=0 SQL_ERR=0 Elapsed=3s
+[OK] Replication recovered automatically
+[OK] Three consecutive healthy checks
+[PASS] Replica IO thread started automatically
+[PASS] Replica SQL thread started automatically
+[PASS] No manual START REPLICA required
+
+========== 7/10 GTID AND CONFIGURATION ==========
+Initial GTID: 12cdd75e-fd13-11f1-9370-080027440101:1-43
+Master GTID:  12cdd75e-fd13-11f1-9370-080027440101:1-43
+Replica GTID: 12cdd75e-fd13-11f1-9370-080027440101:1-43
+[OK] Master GTID unchanged
+[OK] Replica GTID matches Master
+[OK] Master GTID enabled
+[OK] Replica GTID enabled
+[OK] Replica Read Only preserved
+[OK] Replica Super Read Only preserved
+[OK] All five replication filters preserved
+bet_odds.bookmaker
+bet_odds.competition
+bet_odds.market
+bet_odds.odds
+bet_odds.outcome
+
+========== 8/10 DATA INTEGRITY AFTER RESTART ==========
+--- Final checksums ---
+bet_odds.bookmaker	456574025
+bet_odds.competition	2935051269
+bet_odds.market	1275269089
+bet_odds.odds	2019310135
+bet_odds.outcome	2959389102
+[OK] Exactly five tables on Replica
+bookmaker	4
+competition	335
+market	7
+odds	345
+outcome	15
+[OK] All original replicated rows preserved
+[PASS] Data integrity after restart verified
+
+========== 9/10 TLS VERIFICATION ==========
+Ssl_cipher	TLS_AES_128_GCM_SHA256
+Ssl_version	TLSv1.3
+[PASS] TLS encryption recovered automatically
+
+========== 10/10 FINAL ACCEPTANCE ==========
+*************************** 1. row ***************************
+             Replica_IO_State: Waiting for source to send event
+                  Source_Host: 192.168.144.11
+                  Source_User: repl
+                  Source_Port: 3306
+                Connect_Retry: 5
+              Source_Log_File: mysql-bin.000002
+          Read_Source_Log_Pos: 198
+               Relay_Log_File: relay-log.000005
+                Relay_Log_Pos: 375
+        Relay_Source_Log_File: mysql-bin.000002
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+              Replicate_Do_DB: 
+          Replicate_Ignore_DB: 
+           Replicate_Do_Table: bet_odds.bookmaker,bet_odds.competition,bet_odds.market,bet_odds.odds,bet_odds.outcome
+       Replicate_Ignore_Table: 
+      Replicate_Wild_Do_Table: 
+  Replicate_Wild_Ignore_Table: 
+                   Last_Errno: 0
+                   Last_Error: 
+                 Skip_Counter: 0
+          Exec_Source_Log_Pos: 198
+              Relay_Log_Space: 580
+              Until_Condition: None
+               Until_Log_File: 
+                Until_Log_Pos: 0
+           Source_SSL_Allowed: Yes
+           Source_SSL_CA_File: /etc/mysql/otus-master-ca.pem
+           Source_SSL_CA_Path: 
+              Source_SSL_Cert: 
+            Source_SSL_Cipher: 
+               Source_SSL_Key: 
+        Seconds_Behind_Source: 0
+Source_SSL_Verify_Server_Cert: No
+                Last_IO_Errno: 0
+                Last_IO_Error: 
+               Last_SQL_Errno: 0
+               Last_SQL_Error: 
+  Replicate_Ignore_Server_Ids: 
+             Source_Server_Id: 1
+                  Source_UUID: 12cdd75e-fd13-11f1-9370-080027440101
+             Source_Info_File: mysql.slave_master_info
+                    SQL_Delay: 0
+          SQL_Remaining_Delay: NULL
+    Replica_SQL_Running_State: Replica has read all relay log; waiting for more updates
+           Source_Retry_Count: 10
+                  Source_Bind: 
+      Last_IO_Error_Timestamp: 
+     Last_SQL_Error_Timestamp: 
+               Source_SSL_Crl: 
+           Source_SSL_Crlpath: 
+           Retrieved_Gtid_Set: 
+            Executed_Gtid_Set: 12cdd75e-fd13-11f1-9370-080027440101:1-43
+                Auto_Position: 1
+         Replicate_Rewrite_DB: 
+                 Channel_Name: 
+           Source_TLS_Version: TLSv1.2,TLSv1.3
+       Source_public_key_path: 
+        Get_Source_public_key: 0
+            Network_Namespace: 
+[OK] Correct replication source
+[OK] Correct source UUID
+[OK] Replica IO thread
+[OK] Replica SQL thread
+[OK] No IO errors
+[OK] No SQL errors
+[OK] Zero replication lag
+[OK] GTID auto-positioning
+[OK] TLS enabled
+--- Master service status ---
+ActiveState=active
+SubState=running
+UnitFileState=enabled
+ActiveEnterTimestamp=Mon 2026-12-21 07:51:29 UTC
+MainPID=3594
+--- Replica service status ---
+ActiveState=active
+SubState=running
+UnitFileState=enabled
+ActiveEnterTimestamp=Mon 2026-12-21 07:51:35 UTC
+MainPID=6167
+
+============================================
+[SUCCESS] MYSQL RESTART TEST PASSED
+============================================
+Master: 192.168.144.11
+Replica: 192.168.144.12
+Master restart: PASSED
+Replica restart: PASSED
+Automatic replication recovery: PASSED
+Manual START REPLICA: NOT REQUIRED
+GTID consistency: VERIFIED
+GTID: 12cdd75e-fd13-11f1-9370-080027440101:1-43
+Replication filters: PRESERVED
+Original rows: 706
+Table checksums: MATCH
+Original data: PRESERVED
+Read Only: ON
+Super Read Only: ON
+TLS version: TLSv1.3
+TLS cipher: TLS_AES_128_GCM_SHA256
+Replication lag: 0 seconds
+Replication errors: NONE
+Master service: ACTIVE
+Replica service: ACTIVE
+MySQL autostart: ENABLED ON BOTH SERVERS
+Script: /root/otus-mysql044-project/scripts/09-test-restart.sh
+Log: /root/otus-mysql044-project/logs/mysql-test-master-09-restart-test.log
+Finished: 2026-12-21 07:51:41 UTC
+Elapsed: 36 seconds
+============================================

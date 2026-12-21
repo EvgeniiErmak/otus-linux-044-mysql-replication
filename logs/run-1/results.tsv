@@ -1,0 +1,10 @@
+01-master-install	PASS	38s
+01-replica-install	PASS	41s
+02-configure-master	PASS	4s
+03-import-database	PASS	2s
+04-configure-replica	PASS	3s
+05-create-and-transfer-snapshot	PASS	2s
+06-start-replication	PASS	4s
+08-test-replication	PASS	7s
+09-test-restart	PASS	36s
+10-full-vm-reboot	PASS

@@ -1,0 +1,292 @@
+========== 1/12 SYSTEM CHECK ==========
+active
+mysqld is alive
+[OK] Master server ID
+[OK] Master GTID
+[OK] Master binlog format
+[OK] Replica server ID
+[OK] Replica write protection
+
+========== 2/12 REPLICATION PRECHECK ==========
+*************************** 1. row ***************************
+             Replica_IO_State: Waiting for source to send event
+                  Source_Host: 192.168.88.233
+                  Source_User: repl
+                  Source_Port: 3306
+                Connect_Retry: 5
+              Source_Log_File: mysql-bin.000002
+          Read_Source_Log_Pos: 93920
+               Relay_Log_File: relay-log.000002
+                Relay_Log_Pos: 758
+        Relay_Source_Log_File: mysql-bin.000002
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+              Replicate_Do_DB: 
+          Replicate_Ignore_DB: 
+           Replicate_Do_Table: bet_odds.bookmaker,bet_odds.competition,bet_odds.market,bet_odds.odds,bet_odds.outcome
+       Replicate_Ignore_Table: 
+      Replicate_Wild_Do_Table: 
+  Replicate_Wild_Ignore_Table: 
+                   Last_Errno: 0
+                   Last_Error: 
+                 Skip_Counter: 0
+          Exec_Source_Log_Pos: 93920
+              Relay_Log_Space: 963
+              Until_Condition: None
+               Until_Log_File: 
+                Until_Log_Pos: 0
+           Source_SSL_Allowed: Yes
+           Source_SSL_CA_File: /etc/mysql/otus-master-ca.pem
+           Source_SSL_CA_Path: 
+              Source_SSL_Cert: 
+            Source_SSL_Cipher: 
+               Source_SSL_Key: 
+        Seconds_Behind_Source: 0
+Source_SSL_Verify_Server_Cert: No
+                Last_IO_Errno: 0
+                Last_IO_Error: 
+               Last_SQL_Errno: 0
+               Last_SQL_Error: 
+  Replicate_Ignore_Server_Ids: 
+             Source_Server_Id: 1
+                  Source_UUID: 96e63b41-fd0a-11f1-8443-3805253029df
+             Source_Info_File: mysql.slave_master_info
+                    SQL_Delay: 0
+          SQL_Remaining_Delay: NULL
+    Replica_SQL_Running_State: Replica has read all relay log; waiting for more updates
+           Source_Retry_Count: 10
+                  Source_Bind: 
+      Last_IO_Error_Timestamp: 
+     Last_SQL_Error_Timestamp: 
+               Source_SSL_Crl: 
+           Source_SSL_Crlpath: 
+           Retrieved_Gtid_Set: 96e63b41-fd0a-11f1-8443-3805253029df:40
+            Executed_Gtid_Set: 96e63b41-fd0a-11f1-8443-3805253029df:1-40
+                Auto_Position: 1
+         Replicate_Rewrite_DB: 
+                 Channel_Name: 
+           Source_TLS_Version: TLSv1.2,TLSv1.3
+       Source_public_key_path: 
+        Get_Source_public_key: 0
+            Network_Namespace: 
+[OK] Replica IO thread
+[OK] Replica SQL thread
+[OK] Replica IO errors
+[OK] Replica SQL errors
+[OK] GTID auto-positioning
+[OK] Replication TLS enabled
+Target GTID: 96e63b41-fd0a-11f1-8443-3805253029df:1-40
+[OK] GTID transaction processed
+[OK] Replication is operational
+
+========== 3/12 TEST IDENTIFIER CHECK ==========
+bookmaker	CREATE TABLE `bookmaker` (\n  `id` int NOT NULL AUTO_INCREMENT,\n  `bookmaker_name` varchar(255) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `bookmaker_bookmaker_name` (`bookmaker_name`)\n) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb3
+events_on_demand	CREATE TABLE `events_on_demand` (\n  `betway_event_id` int DEFAULT NULL,\n  `unibet_event_id` int DEFAULT NULL,\n  `bwin_event_id` int DEFAULT NULL,\n  `live` tinyint DEFAULT NULL,\n  `active` tinyint DEFAULT NULL,\n  `id` int NOT NULL AUTO_INCREMENT,\n  `sortname` varchar(255) DEFAULT NULL,\n  `ladbrokes_event_id` int DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `betway_event_id_UNIQUE` (`betway_event_id`),\n  UNIQUE KEY `unibet_event_id_UNIQUE` (`unibet_event_id`),\n  UNIQUE KEY `bwin_event_id_UNIQUE` (`bwin_event_id`)\n) ENGINE=InnoDB AUTO_INCREMENT=59 DEFAULT CHARSET=latin1
+[OK] Master test identifier available
+[OK] Excluded table test identifier available
+[OK] Replica test identifier available
+
+========== 4/12 INITIAL DATA CHECKSUMS ==========
+bet_odds.bookmaker	456574025
+bet_odds.competition	2935051269
+bet_odds.market	1275269089
+bet_odds.odds	2019310135
+bet_odds.outcome	2959389102
+--- Initial AUTO_INCREMENT ---
+bookmaker	7
+events_on_demand	59
+[OK] Initial table checksums match
+
+========== 5/12 INSERT REPLICATION TEST ==========
+--- Master ---
+-440044	OTUS_REPLICATION_TEST_044
+Target GTID: 96e63b41-fd0a-11f1-8443-3805253029df:1-41
+[OK] GTID transaction processed
+--- Replica ---
+-440044	OTUS_REPLICATION_TEST_044
+[OK] INSERT replicated
+[PASS] INSERT successfully replicated
+
+========== 6/12 UPDATE REPLICATION TEST ==========
+--- Master ---
+-440044	OTUS_REPLICATION_UPDATED_044
+Target GTID: 96e63b41-fd0a-11f1-8443-3805253029df:1-42
+[OK] GTID transaction processed
+--- Replica ---
+-440044	OTUS_REPLICATION_UPDATED_044
+[OK] UPDATE replicated
+[PASS] UPDATE successfully replicated
+
+========== 7/12 DELETE REPLICATION TEST ==========
+Target GTID: 96e63b41-fd0a-11f1-8443-3805253029df:1-43
+[OK] GTID transaction processed
+[OK] Master test record removed
+[OK] Replica test record removed
+[PASS] DELETE successfully replicated
+
+========== 8/12 EXCLUDED TABLE TEST ==========
+--- Master excluded table ---
+-440044	OTUS_REPLICATION_TEST_044
+[OK] Excluded test record created on Master
+Target GTID: 96e63b41-fd0a-11f1-8443-3805253029df:1-44
+[OK] GTID transaction processed
+[OK] Excluded objects absent on Replica
+[OK] Replica IO thread
+[OK] Replica SQL thread
+[OK] Replica IO errors
+[OK] Replica SQL errors
+[OK] GTID auto-positioning
+[OK] Replication TLS enabled
+[PASS] Excluded table was not replicated
+Target GTID: 96e63b41-fd0a-11f1-8443-3805253029df:1-45
+[OK] GTID transaction processed
+[OK] Excluded test record removed
+
+========== 9/12 REPLICA WRITE PROTECTION ==========
+[OK] Read Only enabled
+[OK] Super Read Only enabled
+ERROR 1290 (HY000) at line 2: The MySQL server is running with the --super-read-only option so it cannot execute this statement
+[PASS] Direct write to Replica rejected
+
+========== 10/12 FINAL DATA INTEGRITY ==========
+[OK] Excluded table checksum preserved
+[OK] AUTO_INCREMENT values preserved
+--- Final checksums ---
+bet_odds.bookmaker	456574025
+bet_odds.competition	2935051269
+bet_odds.market	1275269089
+bet_odds.odds	2019310135
+bet_odds.outcome	2959389102
+[PASS] All replicated table checksums match
+[PASS] Original data preserved
+
+========== 11/12 FINAL GTID AND TLS STATUS ==========
+Target GTID: 96e63b41-fd0a-11f1-8443-3805253029df:1-45
+[OK] GTID transaction processed
+Master GTID:  96e63b41-fd0a-11f1-8443-3805253029df:1-45
+Replica GTID: 96e63b41-fd0a-11f1-8443-3805253029df:1-45
+[OK] No missing GTID transactions
+[OK] No unexpected Replica GTID transactions
+Ssl_cipher	TLS_AES_128_GCM_SHA256
+Ssl_version	TLSv1.3
+[PASS] Actual replication TLS verified
+[PASS] GTID sets match
+
+========== 12/12 FINAL REPLICATION STATUS ==========
+Target GTID: 96e63b41-fd0a-11f1-8443-3805253029df:1-45
+[OK] GTID transaction processed
+[OK] Replica IO thread
+[OK] Replica SQL thread
+[OK] Replica IO errors
+[OK] Replica SQL errors
+[OK] GTID auto-positioning
+[OK] Replication TLS enabled
+[1/15] Replication lag: 0
+*************************** 1. row ***************************
+             Replica_IO_State: Waiting for source to send event
+                  Source_Host: 192.168.88.233
+                  Source_User: repl
+                  Source_Port: 3306
+                Connect_Retry: 5
+              Source_Log_File: mysql-bin.000002
+          Read_Source_Log_Pos: 95603
+               Relay_Log_File: relay-log.000002
+                Relay_Log_Pos: 2441
+        Relay_Source_Log_File: mysql-bin.000002
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+              Replicate_Do_DB: 
+          Replicate_Ignore_DB: 
+           Replicate_Do_Table: bet_odds.bookmaker,bet_odds.competition,bet_odds.market,bet_odds.odds,bet_odds.outcome
+       Replicate_Ignore_Table: 
+      Replicate_Wild_Do_Table: 
+  Replicate_Wild_Ignore_Table: 
+                   Last_Errno: 0
+                   Last_Error: 
+                 Skip_Counter: 0
+          Exec_Source_Log_Pos: 95603
+              Relay_Log_Space: 2646
+              Until_Condition: None
+               Until_Log_File: 
+                Until_Log_Pos: 0
+           Source_SSL_Allowed: Yes
+           Source_SSL_CA_File: /etc/mysql/otus-master-ca.pem
+           Source_SSL_CA_Path: 
+              Source_SSL_Cert: 
+            Source_SSL_Cipher: 
+               Source_SSL_Key: 
+        Seconds_Behind_Source: 0
+Source_SSL_Verify_Server_Cert: No
+                Last_IO_Errno: 0
+                Last_IO_Error: 
+               Last_SQL_Errno: 0
+               Last_SQL_Error: 
+  Replicate_Ignore_Server_Ids: 
+             Source_Server_Id: 1
+                  Source_UUID: 96e63b41-fd0a-11f1-8443-3805253029df
+             Source_Info_File: mysql.slave_master_info
+                    SQL_Delay: 0
+          SQL_Remaining_Delay: NULL
+    Replica_SQL_Running_State: Replica has read all relay log; waiting for more updates
+           Source_Retry_Count: 10
+                  Source_Bind: 
+      Last_IO_Error_Timestamp: 
+     Last_SQL_Error_Timestamp: 
+               Source_SSL_Crl: 
+           Source_SSL_Crlpath: 
+           Retrieved_Gtid_Set: 96e63b41-fd0a-11f1-8443-3805253029df:40-45
+            Executed_Gtid_Set: 96e63b41-fd0a-11f1-8443-3805253029df:1-45
+                Auto_Position: 1
+         Replicate_Rewrite_DB: 
+                 Channel_Name: 
+           Source_TLS_Version: TLSv1.2,TLSv1.3
+       Source_public_key_path: 
+        Get_Source_public_key: 0
+            Network_Namespace: 
+--- Master tables ---
+bookmaker	BASE TABLE
+competition	BASE TABLE
+events_on_demand	BASE TABLE
+market	BASE TABLE
+odds	BASE TABLE
+outcome	BASE TABLE
+v_same_event	VIEW
+--- Replica tables ---
+bookmaker	BASE TABLE
+competition	BASE TABLE
+market	BASE TABLE
+odds	BASE TABLE
+outcome	BASE TABLE
+bookmaker	4
+competition	335
+market	7
+odds	345
+outcome	15
+
+============================================
+[SUCCESS] ALL REPLICATION TESTS PASSED
+============================================
+Master: 192.168.88.233
+Replica: 192.168.88.235
+Database: bet_odds
+INSERT replication: PASSED
+UPDATE replication: PASSED
+DELETE replication: PASSED
+Table filtering: PASSED
+Replica write protection: PASSED
+Table checksums: MATCH
+Original data: PRESERVED
+Original rows: 706
+AUTO_INCREMENT values: PRESERVED
+Test records: REMOVED
+GTID consistency: VERIFIED
+GTID: 96e63b41-fd0a-11f1-8443-3805253029df:1-45
+Replication TLS version: TLSv1.3
+Replication TLS cipher: TLS_AES_128_GCM_SHA256
+Replication lag: 0 seconds
+Replication errors: NONE
+Script: /root/otus-linux-044-mysql-replication/scripts/08-test-replication.sh
+Log: /root/otus-linux-044-mysql-replication/logs/otus-1-08-replication-tests-fixed.log
+Finished: 2026-12-21 10:15:37 MSK
+Elapsed: 6 seconds
+============================================

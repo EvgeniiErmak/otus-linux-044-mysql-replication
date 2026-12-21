@@ -1,0 +1,4 @@
+bet-odds-replica-seed.sql: OK
+master-snapshot-gtid.txt: OK
+master-snapshot-row-counts.tsv: OK
+[SUCCESS] Snapshot created and transferred

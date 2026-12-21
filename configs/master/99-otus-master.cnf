@@ -1,0 +1,23 @@
+[mysqld]
+bind-address = 192.168.144.11
+
+# OTUS MySQL replication: MASTER
+
+server-id = 1
+
+port = 3306
+
+log-bin = mysql-bin
+binlog-format = ROW
+
+gtid-mode = ON
+enforce-gtid-consistency = ON
+log-replica-updates = ON
+
+read-only = OFF
+super-read-only = OFF
+
+sync-binlog = 1
+innodb-flush-log-at-trx-commit = 1
+
+binlog-expire-logs-seconds = 604800

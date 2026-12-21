@@ -1,0 +1,33 @@
+[mysqld]
+
+# OTUS MySQL replication: REPLICA
+
+server-id = 2
+
+port = 3306
+
+log-bin = mysql-bin
+binlog-format = ROW
+
+relay-log = relay-log
+relay-log-recovery = ON
+
+gtid-mode = ON
+enforce-gtid-consistency = ON
+log-replica-updates = ON
+
+read-only = ON
+super-read-only = ON
+
+sync-binlog = 1
+innodb-flush-log-at-trx-commit = 1
+
+binlog-expire-logs-seconds = 604800
+
+# Replicate only the five required tables.
+
+replicate-do-table = bet_odds.bookmaker
+replicate-do-table = bet_odds.competition
+replicate-do-table = bet_odds.market
+replicate-do-table = bet_odds.odds
+replicate-do-table = bet_odds.outcome

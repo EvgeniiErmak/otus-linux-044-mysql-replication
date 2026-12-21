@@ -1,0 +1,1335 @@
+========== 1/10 SAFETY AND BASELINE ==========
+3: lab0    inet 192.168.144.11/24 brd 192.168.144.255 scope global lab0\       valid_lft forever preferred_lft forever
+RTNETLINK answers: Permission denied
+RTNETLINK answers: Permission denied
+[OK] Clean and isolated test VM
+3: lab0    inet 192.168.144.12/24 brd 192.168.144.255 scope global lab0\       valid_lft forever preferred_lft forever
+RTNETLINK answers: Permission denied
+RTNETLINK answers: Permission denied
+[OK] Clean and isolated test VM
+Physical Master GTID: 96e63b41-fd0a-11f1-8443-3805253029df:1-45
+mysqld is alive
+
+========== 2/10 CLEAN VM SNAPSHOTS ==========
+3: lab0    inet 192.168.144.11/24 brd 192.168.144.255 scope global lab0\       valid_lft forever preferred_lft forever
+RTNETLINK answers: Permission denied
+RTNETLINK answers: Permission denied
+[OK] Clean and isolated test VM
+3: lab0    inet 192.168.144.12/24 brd 192.168.144.255 scope global lab0\       valid_lft forever preferred_lft forever
+RTNETLINK answers: Permission denied
+RTNETLINK answers: Permission denied
+[OK] Clean and isolated test VM
+
+========== 3/10 PROJECT TRANSFER ==========
+ec42ef556ea5a5660f74ad33de6e444310ca62c320ad1ce96a1ba4e0ca0bfe58  configs/master/99-otus-master.cnf
+285a2ede61842b69001b4324dc658a28fc10671ab96732ce7aa8d5d7576975fc  configs/master/mysqld.cnf
+2694b7be05868b4cbbf850bbd7bd9f2b2bb922a7616b0d26ccc0cc78e6a2a2b3  configs/replica/99-otus-replica.cnf
+a78c7892142653b7b20115fc1581fc14ce1cd2a67adc231559d1145f1233c819  configs/replica/mysqld.cnf
+6b40b4f4143923495c5c5cf793873eb1bf3bf706c770d9bb8504ee4bde18e69b  scripts/01-install-mysql.sh
+7e5ea5c3dd8c68b75057a85ac7d3681fbeb365ef95807e288bad9556a13fd6ce  scripts/02-configure-master.sh
+4f8b21c8ea0b95fac541ff882dbed49333912e35c94a6806498b3ac1e1afda3c  scripts/03-import-database.sh
+4a26c95565aed051768d7d436a2b7d139372c28279bacdb084d97a6f9a260e7f  scripts/04-configure-replica.sh
+f74d7e8703bf17209920b3eb4e2332d35aa4c0c334dedff070eb1f5cfba81c15  scripts/05-create-and-transfer-snapshot.sh
+e171b14774052d38b40d3c497dbf11baeb0ca6006e2794b255327f4b3d7ed186  scripts/06-start-replication.sh
+02b284161e0fd5c2ca4f3f04fe3e1f001877585241344d7f0d4a67d41bd17a81  scripts/08-test-replication.sh
+efc46bd0b442008366c096e38bfdd1ba4e7b708a45e4f8c882d1587ebaa1a0ef  scripts/09-test-restart.sh
+c02d74b56f374abf341829a8a953d0dbdf03a13a942b2ba3f2da95dce3333431  sql/bet.dmp
+e2b0450690e3913022567ce96394847b613fa011ca68f52991b1b4df0257f004  sql/bet-mysql84.sql
+configs/master/99-otus-master.cnf: OK
+configs/master/mysqld.cnf: OK
+configs/replica/99-otus-replica.cnf: OK
+configs/replica/mysqld.cnf: OK
+scripts/01-install-mysql.sh: OK
+scripts/02-configure-master.sh: OK
+scripts/03-import-database.sh: OK
+scripts/04-configure-replica.sh: OK
+scripts/05-create-and-transfer-snapshot.sh: OK
+scripts/06-start-replication.sh: OK
+scripts/08-test-replication.sh: OK
+scripts/09-test-restart.sh: OK
+sql/bet.dmp: OK
+sql/bet-mysql84.sql: OK
+[OK] Project transferred: SSH port 22441
+configs/master/99-otus-master.cnf: OK
+configs/master/mysqld.cnf: OK
+configs/replica/99-otus-replica.cnf: OK
+configs/replica/mysqld.cnf: OK
+scripts/01-install-mysql.sh: OK
+scripts/02-configure-master.sh: OK
+scripts/03-import-database.sh: OK
+scripts/04-configure-replica.sh: OK
+scripts/05-create-and-transfer-snapshot.sh: OK
+scripts/06-start-replication.sh: OK
+scripts/08-test-replication.sh: OK
+scripts/09-test-restart.sh: OK
+sql/bet.dmp: OK
+sql/bet-mysql84.sql: OK
+[OK] Project transferred: SSH port 22442
+
+========== 4/10 INTER-VM SSH AUTHENTICATION ==========
+[OK] Secure test Master-to-Replica SSH verified
+
+========== 5/10 INSTALL MYSQL ==========
+
+============================================
+RUNNING: 01-master-install
+Script: 01-install-mysql.sh
+Started: 2026-12-21 10:55:50 MSK
+============================================
+3: lab0    inet 192.168.144.11/24 brd 192.168.144.255 scope global lab0\       valid_lft forever preferred_lft forever
+Get:1 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Hit:2 http://archive.ubuntu.com/ubuntu resolute InRelease
+Get:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:4 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [863 kB]
+Get:5 http://security.ubuntu.com/ubuntu resolute-security/main Translation-en [189 kB]
+Get:6 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Components [46.7 kB]
+Get:7 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [627 kB]
+Get:8 http://security.ubuntu.com/ubuntu resolute-security/universe Translation-en [127 kB]
+Get:9 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Components [62.7 kB]
+Get:10 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 c-n-f Metadata [3552 B]
+Get:11 http://security.ubuntu.com/ubuntu resolute-security/restricted Translation-en [144 kB]
+Get:12 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [44.5 kB]
+Get:13 http://security.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [8320 B]
+Get:14 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Components [212 B]
+Get:15 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 c-n-f Metadata [120 B]
+Get:16 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:17 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [16.0 MB]
+Get:18 http://archive.ubuntu.com/ubuntu resolute/universe Translation-en [6329 kB]
+Get:19 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Components [4556 kB]
+Get:20 http://archive.ubuntu.com/ubuntu resolute/universe amd64 c-n-f Metadata [313 kB]
+Get:21 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [290 kB]
+Get:22 http://archive.ubuntu.com/ubuntu resolute/multiverse Translation-en [127 kB]
+Get:23 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Components [50.0 kB]
+Get:24 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 c-n-f Metadata [8276 B]
+Get:25 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1020 kB]
+Get:26 http://archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [228 kB]
+Get:27 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Components [110 kB]
+Get:28 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [820 kB]
+Get:29 http://archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [186 kB]
+Get:30 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Components [208 kB]
+Get:31 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 c-n-f Metadata [4704 B]
+Get:32 http://archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [147 kB]
+Get:33 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [34.4 kB]
+Get:34 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [6780 B]
+Get:35 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Components [216 B]
+Get:36 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 c-n-f Metadata [256 B]
+Get:37 http://archive.ubuntu.com/ubuntu resolute-backports/main amd64 Components [212 B]
+Get:38 http://archive.ubuntu.com/ubuntu resolute-backports/main amd64 c-n-f Metadata [112 B]
+Get:39 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3140 B]
+Get:40 http://archive.ubuntu.com/ubuntu resolute-backports/universe Translation-en [7988 B]
+Get:41 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Components [1056 B]
+Get:42 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 c-n-f Metadata [116 B]
+Get:43 http://archive.ubuntu.com/ubuntu resolute-backports/restricted amd64 Components [216 B]
+Get:44 http://archive.ubuntu.com/ubuntu resolute-backports/restricted amd64 c-n-f Metadata [120 B]
+Get:45 http://archive.ubuntu.com/ubuntu resolute-backports/multiverse amd64 Components [216 B]
+Get:46 http://archive.ubuntu.com/ubuntu resolute-backports/multiverse amd64 c-n-f Metadata [120 B]
+Fetched 32.9 MB in 4s (8465 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+openssl is already the newest version (3.5.5-1ubuntu3.8).
+openssl set to manually installed.
+openssh-client is already the newest version (1:10.2p1-2ubuntu3.8).
+openssh-client set to manually installed.
+python3 is already the newest version (3.14.3-0ubuntu2).
+python3 set to manually installed.
+Solving dependencies...
+The following additional packages will be installed:
+  libcgi-fast-perl libcgi-pm-perl libclone-perl libencode-locale-perl
+  libfcgi-bin libfcgi-perl libfcgi0t64 libgoogle-perftools4t64
+  libhtml-parser-perl libhtml-tagset-perl libhtml-template-perl
+  libhttp-date-perl libhttp-message-perl libio-html-perl
+  liblwp-mediatypes-perl libmecab2 libprotobuf-lite32t64
+  libtcmalloc-minimal4t64 libtimedate-perl liburi-perl mysql-client-core
+  mysql-common mysql-server-core
+Suggested packages:
+  libdata-dump-perl libipc-sharedcache-perl libio-compress-brotli-perl
+  libbusiness-isbn-perl libmime-base32-perl libregexp-ipv6-perl libwww-perl
+Recommended packages:
+  mecab-ipadic-utf
+The following NEW packages will be installed:
+  libcgi-fast-perl libcgi-pm-perl libclone-perl libencode-locale-perl
+  libfcgi-bin libfcgi-perl libfcgi0t64 libgoogle-perftools4t64
+  libhtml-parser-perl libhtml-tagset-perl libhtml-template-perl
+  libhttp-date-perl libhttp-message-perl libio-html-perl
+  liblwp-mediatypes-perl libmecab2 libprotobuf-lite32t64
+  libtcmalloc-minimal4t64 libtimedate-perl liburi-perl mysql-client
+  mysql-client-core mysql-common mysql-server mysql-server-core
+0 upgraded, 25 newly installed, 0 to remove and 30 not upgraded.
+Need to get 24.9 MB of archives.
+After this operation, 184 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu resolute/main amd64 mysql-common all 5.8+1.1.1ubuntu2 [7002 B]
+Get:2 http://archive.ubuntu.com/ubuntu resolute/main amd64 libtcmalloc-minimal4t64 amd64 2.18.1-1 [138 kB]
+Get:3 http://archive.ubuntu.com/ubuntu resolute/main amd64 libgoogle-perftools4t64 amd64 2.18.1-1 [199 kB]
+Get:4 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 mysql-client-core amd64 8.4.13.1-0ubuntu0.26.04.1 [2168 kB]
+Get:5 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 mysql-client amd64 8.4.13.1-0ubuntu0.26.04.1 [9130 B]
+Get:6 http://archive.ubuntu.com/ubuntu resolute/main amd64 libmecab2 amd64 0.996-15.1build4 [205 kB]
+Get:7 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libprotobuf-lite32t64 amd64 3.21.12-15ubuntu1.1 [249 kB]
+Get:8 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 mysql-server-core amd64 8.4.13.1-0ubuntu0.26.04.1 [19.6 MB]
+Get:9 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 mysql-server amd64 8.4.13.1-0ubuntu0.26.04.1 [1599 kB]
+Get:10 http://archive.ubuntu.com/ubuntu resolute/main amd64 libhtml-tagset-perl all 3.24-1 [14.1 kB]
+Get:11 http://archive.ubuntu.com/ubuntu resolute/main amd64 liburi-perl all 5.34-2build1 [100 kB]
+Get:12 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libhtml-parser-perl amd64 3.83-1ubuntu0.1 [85.7 kB]
+Get:13 http://archive.ubuntu.com/ubuntu resolute/main amd64 libcgi-pm-perl all 4.71-1build1 [185 kB]
+Get:14 http://archive.ubuntu.com/ubuntu resolute/main amd64 libfcgi0t64 amd64 2.4.5-0.1build2 [27.9 kB]
+Get:15 http://archive.ubuntu.com/ubuntu resolute/main amd64 libfcgi-perl amd64 0.82+ds-3build3 [21.7 kB]
+Get:16 http://archive.ubuntu.com/ubuntu resolute/main amd64 libcgi-fast-perl all 1:2.17-1 [10.3 kB]
+Get:17 http://archive.ubuntu.com/ubuntu resolute/main amd64 libclone-perl amd64 0.47-1 [10.7 kB]
+Get:18 http://archive.ubuntu.com/ubuntu resolute/main amd64 libencode-locale-perl all 1.05-3 [11.6 kB]
+Get:19 http://archive.ubuntu.com/ubuntu resolute/main amd64 libfcgi-bin amd64 2.4.5-0.1build2 [12.2 kB]
+Get:20 http://archive.ubuntu.com/ubuntu resolute/main amd64 libhtml-template-perl all 2.97-2build1 [58.3 kB]
+Get:21 http://archive.ubuntu.com/ubuntu resolute/main amd64 libtimedate-perl all 2.3300-2 [34.0 kB]
+Get:22 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libhttp-date-perl all 6.06-1ubuntu0.26.04.1 [10.6 kB]
+Get:23 http://archive.ubuntu.com/ubuntu resolute/main amd64 libio-html-perl all 1.004-3 [15.9 kB]
+Get:24 http://archive.ubuntu.com/ubuntu resolute/main amd64 liblwp-mediatypes-perl all 6.04-2 [20.1 kB]
+Get:25 http://archive.ubuntu.com/ubuntu resolute/main amd64 libhttp-message-perl all 7.01-1ubuntu1 [76.1 kB]
+Preconfiguring packages ...
+Fetched 24.9 MB in 1s (21.0 MB/s)
+Selecting previously unselected package mysql-common.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 91480 files and directories currently installed.)
+Preparing to unpack .../0-mysql-common_5.8+1.1.1ubuntu2_all.deb ...
+Unpacking mysql-common (5.8+1.1.1ubuntu2) ...
+Selecting previously unselected package libtcmalloc-minimal4t64:amd64.
+Preparing to unpack .../1-libtcmalloc-minimal4t64_2.18.1-1_amd64.deb ...
+Unpacking libtcmalloc-minimal4t64:amd64 (2.18.1-1) ...
+Selecting previously unselected package libgoogle-perftools4t64:amd64.
+Preparing to unpack .../2-libgoogle-perftools4t64_2.18.1-1_amd64.deb ...
+Unpacking libgoogle-perftools4t64:amd64 (2.18.1-1) ...
+Selecting previously unselected package mysql-client-core.
+Preparing to unpack .../3-mysql-client-core_8.4.13.1-0ubuntu0.26.04.1_amd64.deb ...
+Unpacking mysql-client-core (8.4.13.1-0ubuntu0.26.04.1) ...
+Selecting previously unselected package mysql-client.
+Preparing to unpack .../4-mysql-client_8.4.13.1-0ubuntu0.26.04.1_amd64.deb ...
+Unpacking mysql-client (8.4.13.1-0ubuntu0.26.04.1) ...
+Selecting previously unselected package libmecab2:amd64.
+Preparing to unpack .../5-libmecab2_0.996-15.1build4_amd64.deb ...
+Unpacking libmecab2:amd64 (0.996-15.1build4) ...
+Selecting previously unselected package libprotobuf-lite32t64:amd64.
+Preparing to unpack .../6-libprotobuf-lite32t64_3.21.12-15ubuntu1.1_amd64.deb ...
+Unpacking libprotobuf-lite32t64:amd64 (3.21.12-15ubuntu1.1) ...
+Selecting previously unselected package mysql-server-core.
+Preparing to unpack .../7-mysql-server-core_8.4.13.1-0ubuntu0.26.04.1_amd64.deb ...
+Unpacking mysql-server-core (8.4.13.1-0ubuntu0.26.04.1) ...
+Setting up mysql-common (5.8+1.1.1ubuntu2) ...
+update-alternatives: using /etc/mysql/my.cnf.fallback to provide /etc/mysql/my.cnf (my.cnf) in auto mode
+Selecting previously unselected package mysql-server.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 91699 files and directories currently installed.)
+Preparing to unpack .../00-mysql-server_8.4.13.1-0ubuntu0.26.04.1_amd64.deb ...
+Unpacking mysql-server (8.4.13.1-0ubuntu0.26.04.1) ...
+Selecting previously unselected package libhtml-tagset-perl.
+Preparing to unpack .../01-libhtml-tagset-perl_3.24-1_all.deb ...
+Unpacking libhtml-tagset-perl (3.24-1) ...
+Selecting previously unselected package liburi-perl.
+Preparing to unpack .../02-liburi-perl_5.34-2build1_all.deb ...
+Unpacking liburi-perl (5.34-2build1) ...
+Selecting previously unselected package libhtml-parser-perl:amd64.
+Preparing to unpack .../03-libhtml-parser-perl_3.83-1ubuntu0.1_amd64.deb ...
+Unpacking libhtml-parser-perl:amd64 (3.83-1ubuntu0.1) ...
+Selecting previously unselected package libcgi-pm-perl.
+Preparing to unpack .../04-libcgi-pm-perl_4.71-1build1_all.deb ...
+Unpacking libcgi-pm-perl (4.71-1build1) ...
+Selecting previously unselected package libfcgi0t64:amd64.
+Preparing to unpack .../05-libfcgi0t64_2.4.5-0.1build2_amd64.deb ...
+Unpacking libfcgi0t64:amd64 (2.4.5-0.1build2) ...
+Selecting previously unselected package libfcgi-perl.
+Preparing to unpack .../06-libfcgi-perl_0.82+ds-3build3_amd64.deb ...
+Unpacking libfcgi-perl (0.82+ds-3build3) ...
+Selecting previously unselected package libcgi-fast-perl.
+Preparing to unpack .../07-libcgi-fast-perl_1%3a2.17-1_all.deb ...
+Unpacking libcgi-fast-perl (1:2.17-1) ...
+Selecting previously unselected package libclone-perl:amd64.
+Preparing to unpack .../08-libclone-perl_0.47-1_amd64.deb ...
+Unpacking libclone-perl:amd64 (0.47-1) ...
+Selecting previously unselected package libencode-locale-perl.
+Preparing to unpack .../09-libencode-locale-perl_1.05-3_all.deb ...
+Unpacking libencode-locale-perl (1.05-3) ...
+Selecting previously unselected package libfcgi-bin.
+Preparing to unpack .../10-libfcgi-bin_2.4.5-0.1build2_amd64.deb ...
+Unpacking libfcgi-bin (2.4.5-0.1build2) ...
+Selecting previously unselected package libhtml-template-perl.
+Preparing to unpack .../11-libhtml-template-perl_2.97-2build1_all.deb ...
+Unpacking libhtml-template-perl (2.97-2build1) ...
+Selecting previously unselected package libtimedate-perl.
+Preparing to unpack .../12-libtimedate-perl_2.3300-2_all.deb ...
+Unpacking libtimedate-perl (2.3300-2) ...
+Selecting previously unselected package libhttp-date-perl.
+Preparing to unpack .../13-libhttp-date-perl_6.06-1ubuntu0.26.04.1_all.deb ...
+Unpacking libhttp-date-perl (6.06-1ubuntu0.26.04.1) ...
+Selecting previously unselected package libio-html-perl.
+Preparing to unpack .../14-libio-html-perl_1.004-3_all.deb ...
+Unpacking libio-html-perl (1.004-3) ...
+Selecting previously unselected package liblwp-mediatypes-perl.
+Preparing to unpack .../15-liblwp-mediatypes-perl_6.04-2_all.deb ...
+Unpacking liblwp-mediatypes-perl (6.04-2) ...
+Selecting previously unselected package libhttp-message-perl.
+Preparing to unpack .../16-libhttp-message-perl_7.01-1ubuntu1_all.deb ...
+Unpacking libhttp-message-perl (7.01-1ubuntu1) ...
+Setting up libprotobuf-lite32t64:amd64 (3.21.12-15ubuntu1.1) ...
+Setting up libmecab2:amd64 (0.996-15.1build4) ...
+Setting up libclone-perl:amd64 (0.47-1) ...
+Setting up libfcgi0t64:amd64 (2.4.5-0.1build2) ...
+Setting up libhtml-tagset-perl (3.24-1) ...
+Setting up liblwp-mediatypes-perl (6.04-2) ...
+Setting up libfcgi-bin (2.4.5-0.1build2) ...
+Setting up libencode-locale-perl (1.05-3) ...
+Setting up libio-html-perl (1.004-3) ...
+Setting up libtcmalloc-minimal4t64:amd64 (2.18.1-1) ...
+Setting up libtimedate-perl (2.3300-2) ...
+Setting up libfcgi-perl (0.82+ds-3build3) ...
+Setting up liburi-perl (5.34-2build1) ...
+Setting up libhttp-date-perl (6.06-1ubuntu0.26.04.1) ...
+Setting up libgoogle-perftools4t64:amd64 (2.18.1-1) ...
+Setting up mysql-server-core (8.4.13.1-0ubuntu0.26.04.1) ...
+Setting up mysql-client-core (8.4.13.1-0ubuntu0.26.04.1) ...
+Setting up libhtml-parser-perl:amd64 (3.83-1ubuntu0.1) ...
+Setting up libhttp-message-perl (7.01-1ubuntu1) ...
+Setting up mysql-client (8.4.13.1-0ubuntu0.26.04.1) ...
+Setting up libcgi-pm-perl (4.71-1build1) ...
+Setting up libhtml-template-perl (2.97-2build1) ...
+Setting up mysql-server (8.4.13.1-0ubuntu0.26.04.1) ...
+update-alternatives: using /etc/mysql/mysql.cnf to provide /etc/mysql/my.cnf (my.cnf) in auto mode
+Renaming removed key_buffer and myisam-recover options (if present)
+Created symlink '/etc/systemd/system/multi-user.target.wants/mysql.service' → '/usr/lib/systemd/system/mysql.service'.
+Setting up libcgi-fast-perl (1:2.17-1) ...
+Processing triggers for man-db (2.13.1-1build1) ...
+Processing triggers for libc-bin (2.43-2ubuntu2.8) ...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+mysqld is alive
+VERSION()
+8.4.13-0ubuntu0.26.04.1
+@@GLOBAL.server_uuid
+fd65f9fa-fd13-11f1-bad8-080027440101
+[SUCCESS] MySQL installed
+[SUCCESS] MySQL installed
+[PASS] 01-master-install
+
+============================================
+RUNNING: 01-replica-install
+Script: 01-install-mysql.sh
+Started: 2026-12-21 10:56:33 MSK
+============================================
+3: lab0    inet 192.168.144.12/24 brd 192.168.144.255 scope global lab0\       valid_lft forever preferred_lft forever
+Get:1 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Hit:2 http://archive.ubuntu.com/ubuntu resolute InRelease
+Get:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:4 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [863 kB]
+Get:5 http://security.ubuntu.com/ubuntu resolute-security/main Translation-en [189 kB]
+Get:6 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Components [46.7 kB]
+Get:7 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [627 kB]
+Get:8 http://security.ubuntu.com/ubuntu resolute-security/universe Translation-en [127 kB]
+Get:9 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Components [62.7 kB]
+Get:10 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 c-n-f Metadata [3552 B]
+Get:11 http://security.ubuntu.com/ubuntu resolute-security/restricted Translation-en [144 kB]
+Get:12 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [44.5 kB]
+Get:13 http://security.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [8320 B]
+Get:14 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Components [212 B]
+Get:15 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 c-n-f Metadata [120 B]
+Get:16 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:17 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [16.0 MB]
+Get:18 http://archive.ubuntu.com/ubuntu resolute/universe Translation-en [6329 kB]
+Get:19 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Components [4556 kB]
+Get:20 http://archive.ubuntu.com/ubuntu resolute/universe amd64 c-n-f Metadata [313 kB]
+Get:21 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [290 kB]
+Get:22 http://archive.ubuntu.com/ubuntu resolute/multiverse Translation-en [127 kB]
+Get:23 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Components [50.0 kB]
+Get:24 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 c-n-f Metadata [8276 B]
+Get:25 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1020 kB]
+Get:26 http://archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [228 kB]
+Get:27 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Components [110 kB]
+Get:28 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [820 kB]
+Get:29 http://archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [186 kB]
+Get:30 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Components [208 kB]
+Get:31 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 c-n-f Metadata [4704 B]
+Get:32 http://archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [147 kB]
+Get:33 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [34.4 kB]
+Get:34 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [6780 B]
+Get:35 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Components [216 B]
+Get:36 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 c-n-f Metadata [256 B]
+Get:37 http://archive.ubuntu.com/ubuntu resolute-backports/main amd64 Components [212 B]
+Get:38 http://archive.ubuntu.com/ubuntu resolute-backports/main amd64 c-n-f Metadata [112 B]
+Get:39 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3140 B]
+Get:40 http://archive.ubuntu.com/ubuntu resolute-backports/universe Translation-en [7988 B]
+Get:41 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Components [1056 B]
+Get:42 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 c-n-f Metadata [116 B]
+Get:43 http://archive.ubuntu.com/ubuntu resolute-backports/restricted amd64 Components [216 B]
+Get:44 http://archive.ubuntu.com/ubuntu resolute-backports/restricted amd64 c-n-f Metadata [120 B]
+Get:45 http://archive.ubuntu.com/ubuntu resolute-backports/multiverse amd64 Components [216 B]
+Get:46 http://archive.ubuntu.com/ubuntu resolute-backports/multiverse amd64 c-n-f Metadata [120 B]
+Fetched 32.9 MB in 4s (8517 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+openssl is already the newest version (3.5.5-1ubuntu3.8).
+openssl set to manually installed.
+openssh-client is already the newest version (1:10.2p1-2ubuntu3.8).
+openssh-client set to manually installed.
+python3 is already the newest version (3.14.3-0ubuntu2).
+python3 set to manually installed.
+Solving dependencies...
+The following additional packages will be installed:
+  libcgi-fast-perl libcgi-pm-perl libclone-perl libencode-locale-perl
+  libfcgi-bin libfcgi-perl libfcgi0t64 libgoogle-perftools4t64
+  libhtml-parser-perl libhtml-tagset-perl libhtml-template-perl
+  libhttp-date-perl libhttp-message-perl libio-html-perl
+  liblwp-mediatypes-perl libmecab2 libprotobuf-lite32t64
+  libtcmalloc-minimal4t64 libtimedate-perl liburi-perl mysql-client-core
+  mysql-common mysql-server-core
+Suggested packages:
+  libdata-dump-perl libipc-sharedcache-perl libio-compress-brotli-perl
+  libbusiness-isbn-perl libmime-base32-perl libregexp-ipv6-perl libwww-perl
+Recommended packages:
+  mecab-ipadic-utf
+The following NEW packages will be installed:
+  libcgi-fast-perl libcgi-pm-perl libclone-perl libencode-locale-perl
+  libfcgi-bin libfcgi-perl libfcgi0t64 libgoogle-perftools4t64
+  libhtml-parser-perl libhtml-tagset-perl libhtml-template-perl
+  libhttp-date-perl libhttp-message-perl libio-html-perl
+  liblwp-mediatypes-perl libmecab2 libprotobuf-lite32t64
+  libtcmalloc-minimal4t64 libtimedate-perl liburi-perl mysql-client
+  mysql-client-core mysql-common mysql-server mysql-server-core
+0 upgraded, 25 newly installed, 0 to remove and 30 not upgraded.
+Need to get 24.9 MB of archives.
+After this operation, 184 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu resolute/main amd64 mysql-common all 5.8+1.1.1ubuntu2 [7002 B]
+Get:2 http://archive.ubuntu.com/ubuntu resolute/main amd64 libtcmalloc-minimal4t64 amd64 2.18.1-1 [138 kB]
+Get:3 http://archive.ubuntu.com/ubuntu resolute/main amd64 libgoogle-perftools4t64 amd64 2.18.1-1 [199 kB]
+Get:4 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 mysql-client-core amd64 8.4.13.1-0ubuntu0.26.04.1 [2168 kB]
+Get:5 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 mysql-client amd64 8.4.13.1-0ubuntu0.26.04.1 [9130 B]
+Get:6 http://archive.ubuntu.com/ubuntu resolute/main amd64 libmecab2 amd64 0.996-15.1build4 [205 kB]
+Get:7 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libprotobuf-lite32t64 amd64 3.21.12-15ubuntu1.1 [249 kB]
+Get:8 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 mysql-server-core amd64 8.4.13.1-0ubuntu0.26.04.1 [19.6 MB]
+Get:9 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 mysql-server amd64 8.4.13.1-0ubuntu0.26.04.1 [1599 kB]
+Get:10 http://archive.ubuntu.com/ubuntu resolute/main amd64 libhtml-tagset-perl all 3.24-1 [14.1 kB]
+Get:11 http://archive.ubuntu.com/ubuntu resolute/main amd64 liburi-perl all 5.34-2build1 [100 kB]
+Get:12 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libhtml-parser-perl amd64 3.83-1ubuntu0.1 [85.7 kB]
+Get:13 http://archive.ubuntu.com/ubuntu resolute/main amd64 libcgi-pm-perl all 4.71-1build1 [185 kB]
+Get:14 http://archive.ubuntu.com/ubuntu resolute/main amd64 libfcgi0t64 amd64 2.4.5-0.1build2 [27.9 kB]
+Get:15 http://archive.ubuntu.com/ubuntu resolute/main amd64 libfcgi-perl amd64 0.82+ds-3build3 [21.7 kB]
+Get:16 http://archive.ubuntu.com/ubuntu resolute/main amd64 libcgi-fast-perl all 1:2.17-1 [10.3 kB]
+Get:17 http://archive.ubuntu.com/ubuntu resolute/main amd64 libclone-perl amd64 0.47-1 [10.7 kB]
+Get:18 http://archive.ubuntu.com/ubuntu resolute/main amd64 libencode-locale-perl all 1.05-3 [11.6 kB]
+Get:19 http://archive.ubuntu.com/ubuntu resolute/main amd64 libfcgi-bin amd64 2.4.5-0.1build2 [12.2 kB]
+Get:20 http://archive.ubuntu.com/ubuntu resolute/main amd64 libhtml-template-perl all 2.97-2build1 [58.3 kB]
+Get:21 http://archive.ubuntu.com/ubuntu resolute/main amd64 libtimedate-perl all 2.3300-2 [34.0 kB]
+Get:22 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libhttp-date-perl all 6.06-1ubuntu0.26.04.1 [10.6 kB]
+Get:23 http://archive.ubuntu.com/ubuntu resolute/main amd64 libio-html-perl all 1.004-3 [15.9 kB]
+Get:24 http://archive.ubuntu.com/ubuntu resolute/main amd64 liblwp-mediatypes-perl all 6.04-2 [20.1 kB]
+Get:25 http://archive.ubuntu.com/ubuntu resolute/main amd64 libhttp-message-perl all 7.01-1ubuntu1 [76.1 kB]
+Preconfiguring packages ...
+Fetched 24.9 MB in 1s (18.4 MB/s)
+Selecting previously unselected package mysql-common.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 91480 files and directories currently installed.)
+Preparing to unpack .../0-mysql-common_5.8+1.1.1ubuntu2_all.deb ...
+Unpacking mysql-common (5.8+1.1.1ubuntu2) ...
+Selecting previously unselected package libtcmalloc-minimal4t64:amd64.
+Preparing to unpack .../1-libtcmalloc-minimal4t64_2.18.1-1_amd64.deb ...
+Unpacking libtcmalloc-minimal4t64:amd64 (2.18.1-1) ...
+Selecting previously unselected package libgoogle-perftools4t64:amd64.
+Preparing to unpack .../2-libgoogle-perftools4t64_2.18.1-1_amd64.deb ...
+Unpacking libgoogle-perftools4t64:amd64 (2.18.1-1) ...
+Selecting previously unselected package mysql-client-core.
+Preparing to unpack .../3-mysql-client-core_8.4.13.1-0ubuntu0.26.04.1_amd64.deb ...
+Unpacking mysql-client-core (8.4.13.1-0ubuntu0.26.04.1) ...
+Selecting previously unselected package mysql-client.
+Preparing to unpack .../4-mysql-client_8.4.13.1-0ubuntu0.26.04.1_amd64.deb ...
+Unpacking mysql-client (8.4.13.1-0ubuntu0.26.04.1) ...
+Selecting previously unselected package libmecab2:amd64.
+Preparing to unpack .../5-libmecab2_0.996-15.1build4_amd64.deb ...
+Unpacking libmecab2:amd64 (0.996-15.1build4) ...
+Selecting previously unselected package libprotobuf-lite32t64:amd64.
+Preparing to unpack .../6-libprotobuf-lite32t64_3.21.12-15ubuntu1.1_amd64.deb ...
+Unpacking libprotobuf-lite32t64:amd64 (3.21.12-15ubuntu1.1) ...
+Selecting previously unselected package mysql-server-core.
+Preparing to unpack .../7-mysql-server-core_8.4.13.1-0ubuntu0.26.04.1_amd64.deb ...
+Unpacking mysql-server-core (8.4.13.1-0ubuntu0.26.04.1) ...
+Setting up mysql-common (5.8+1.1.1ubuntu2) ...
+update-alternatives: using /etc/mysql/my.cnf.fallback to provide /etc/mysql/my.cnf (my.cnf) in auto mode
+Selecting previously unselected package mysql-server.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 91699 files and directories currently installed.)
+Preparing to unpack .../00-mysql-server_8.4.13.1-0ubuntu0.26.04.1_amd64.deb ...
+Unpacking mysql-server (8.4.13.1-0ubuntu0.26.04.1) ...
+Selecting previously unselected package libhtml-tagset-perl.
+Preparing to unpack .../01-libhtml-tagset-perl_3.24-1_all.deb ...
+Unpacking libhtml-tagset-perl (3.24-1) ...
+Selecting previously unselected package liburi-perl.
+Preparing to unpack .../02-liburi-perl_5.34-2build1_all.deb ...
+Unpacking liburi-perl (5.34-2build1) ...
+Selecting previously unselected package libhtml-parser-perl:amd64.
+Preparing to unpack .../03-libhtml-parser-perl_3.83-1ubuntu0.1_amd64.deb ...
+Unpacking libhtml-parser-perl:amd64 (3.83-1ubuntu0.1) ...
+Selecting previously unselected package libcgi-pm-perl.
+Preparing to unpack .../04-libcgi-pm-perl_4.71-1build1_all.deb ...
+Unpacking libcgi-pm-perl (4.71-1build1) ...
+Selecting previously unselected package libfcgi0t64:amd64.
+Preparing to unpack .../05-libfcgi0t64_2.4.5-0.1build2_amd64.deb ...
+Unpacking libfcgi0t64:amd64 (2.4.5-0.1build2) ...
+Selecting previously unselected package libfcgi-perl.
+Preparing to unpack .../06-libfcgi-perl_0.82+ds-3build3_amd64.deb ...
+Unpacking libfcgi-perl (0.82+ds-3build3) ...
+Selecting previously unselected package libcgi-fast-perl.
+Preparing to unpack .../07-libcgi-fast-perl_1%3a2.17-1_all.deb ...
+Unpacking libcgi-fast-perl (1:2.17-1) ...
+Selecting previously unselected package libclone-perl:amd64.
+Preparing to unpack .../08-libclone-perl_0.47-1_amd64.deb ...
+Unpacking libclone-perl:amd64 (0.47-1) ...
+Selecting previously unselected package libencode-locale-perl.
+Preparing to unpack .../09-libencode-locale-perl_1.05-3_all.deb ...
+Unpacking libencode-locale-perl (1.05-3) ...
+Selecting previously unselected package libfcgi-bin.
+Preparing to unpack .../10-libfcgi-bin_2.4.5-0.1build2_amd64.deb ...
+Unpacking libfcgi-bin (2.4.5-0.1build2) ...
+Selecting previously unselected package libhtml-template-perl.
+Preparing to unpack .../11-libhtml-template-perl_2.97-2build1_all.deb ...
+Unpacking libhtml-template-perl (2.97-2build1) ...
+Selecting previously unselected package libtimedate-perl.
+Preparing to unpack .../12-libtimedate-perl_2.3300-2_all.deb ...
+Unpacking libtimedate-perl (2.3300-2) ...
+Selecting previously unselected package libhttp-date-perl.
+Preparing to unpack .../13-libhttp-date-perl_6.06-1ubuntu0.26.04.1_all.deb ...
+Unpacking libhttp-date-perl (6.06-1ubuntu0.26.04.1) ...
+Selecting previously unselected package libio-html-perl.
+Preparing to unpack .../14-libio-html-perl_1.004-3_all.deb ...
+Unpacking libio-html-perl (1.004-3) ...
+Selecting previously unselected package liblwp-mediatypes-perl.
+Preparing to unpack .../15-liblwp-mediatypes-perl_6.04-2_all.deb ...
+Unpacking liblwp-mediatypes-perl (6.04-2) ...
+Selecting previously unselected package libhttp-message-perl.
+Preparing to unpack .../16-libhttp-message-perl_7.01-1ubuntu1_all.deb ...
+Unpacking libhttp-message-perl (7.01-1ubuntu1) ...
+Setting up libprotobuf-lite32t64:amd64 (3.21.12-15ubuntu1.1) ...
+Setting up libmecab2:amd64 (0.996-15.1build4) ...
+Setting up libclone-perl:amd64 (0.47-1) ...
+Setting up libfcgi0t64:amd64 (2.4.5-0.1build2) ...
+Setting up libhtml-tagset-perl (3.24-1) ...
+Setting up liblwp-mediatypes-perl (6.04-2) ...
+Setting up libfcgi-bin (2.4.5-0.1build2) ...
+Setting up libencode-locale-perl (1.05-3) ...
+Setting up libio-html-perl (1.004-3) ...
+Setting up libtcmalloc-minimal4t64:amd64 (2.18.1-1) ...
+Setting up libtimedate-perl (2.3300-2) ...
+Setting up libfcgi-perl (0.82+ds-3build3) ...
+Setting up liburi-perl (5.34-2build1) ...
+Setting up libhttp-date-perl (6.06-1ubuntu0.26.04.1) ...
+Setting up libgoogle-perftools4t64:amd64 (2.18.1-1) ...
+Setting up mysql-server-core (8.4.13.1-0ubuntu0.26.04.1) ...
+Setting up mysql-client-core (8.4.13.1-0ubuntu0.26.04.1) ...
+Setting up libhtml-parser-perl:amd64 (3.83-1ubuntu0.1) ...
+Setting up libhttp-message-perl (7.01-1ubuntu1) ...
+Setting up mysql-client (8.4.13.1-0ubuntu0.26.04.1) ...
+Setting up libcgi-pm-perl (4.71-1build1) ...
+Setting up libhtml-template-perl (2.97-2build1) ...
+Setting up mysql-server (8.4.13.1-0ubuntu0.26.04.1) ...
+update-alternatives: using /etc/mysql/mysql.cnf to provide /etc/mysql/my.cnf (my.cnf) in auto mode
+Renaming removed key_buffer and myisam-recover options (if present)
+Created symlink '/etc/systemd/system/multi-user.target.wants/mysql.service' → '/usr/lib/systemd/system/mysql.service'.
+Setting up libcgi-fast-perl (1:2.17-1) ...
+Processing triggers for man-db (2.13.1-1build1) ...
+Processing triggers for libc-bin (2.43-2ubuntu2.8) ...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+mysqld is alive
+VERSION()
+8.4.13-0ubuntu0.26.04.1
+@@GLOBAL.server_uuid
+153c4935-fd14-11f1-abaf-080027440201
+[SUCCESS] MySQL installed
+[SUCCESS] MySQL installed
+[PASS] 01-replica-install
+Master MySQL:  8.4.13-0ubuntu0.26.04.1
+Replica MySQL: 8.4.13-0ubuntu0.26.04.1
+[OK] Identical MySQL 8.4 versions installed
+
+========== 6/10 CONFIGURE MYSQL AND IMPORT ==========
+
+============================================
+RUNNING: 02-configure-master
+Script: 02-configure-master.sh
+Started: 2026-12-21 10:57:15 MSK
+============================================
+    inet 192.168.144.11/24 brd 192.168.144.255 scope global lab0
+Grants for repl@192.168.144.12
+GRANT REPLICATION SLAVE ON *.* TO `repl`@`192.168.144.12`
+File	Position	Binlog_Do_DB	Binlog_Ignore_DB	Executed_Gtid_Set
+mysql-bin.000001	728			fd65f9fa-fd13-11f1-bad8-080027440101:1-2
+[SUCCESS] Master configured
+[SUCCESS] Master configured
+[PASS] 02-configure-master
+
+============================================
+RUNNING: 03-import-database
+Script: 03-import-database.sh
+Started: 2026-12-21 10:57:19 MSK
+============================================
+Tables_in_bet_odds	Table_type
+bookmaker	BASE TABLE
+competition	BASE TABLE
+events_on_demand	BASE TABLE
+market	BASE TABLE
+odds	BASE TABLE
+outcome	BASE TABLE
+v_same_event	VIEW
+table_name	row_count
+bookmaker	4
+competition	335
+events_on_demand	58
+market	7
+odds	345
+outcome	15
+[SUCCESS] Database imported
+[SUCCESS] Database imported
+[PASS] 03-import-database
+
+============================================
+RUNNING: 04-configure-replica
+Script: 04-configure-replica.sh
+Started: 2026-12-21 10:57:22 MSK
+============================================
+    inet 192.168.144.12/24 brd 192.168.144.255 scope global lab0
+FILTER_NAME	FILTER_RULE	CONFIGURED_BY
+REPLICATE_DO_TABLE	bet_odds.bookmaker,bet_odds.competition,bet_odds.market,bet_odds.odds,bet_odds.outcome	STARTUP_OPTIONS
+[SUCCESS] Replica configured
+[SUCCESS] Replica configured
+[PASS] 04-configure-replica
+
+========== 7/10 INITIALIZE GTID REPLICATION ==========
+
+============================================
+RUNNING: 05-create-and-transfer-snapshot
+Script: 05-create-and-transfer-snapshot.sh
+Started: 2026-12-21 10:57:25 MSK
+============================================
+Warning: A partial dump from a server that has GTIDs will by default include the GTIDs of all transactions, even those that changed suppressed parts of the database. If you don't want to restore GTIDs, pass --set-gtid-purged=OFF. To make a complete dump, pass --all-databases --triggers --routines --events. 
+bet-odds-replica-seed.sql: OK
+master-snapshot-gtid.txt: OK
+master-snapshot-row-counts.tsv: OK
+[SUCCESS] Snapshot created and transferred
+[SUCCESS] Snapshot created and transferred
+[PASS] 05-create-and-transfer-snapshot
+
+============================================
+RUNNING: 06-start-replication
+Script: 06-start-replication.sh
+Started: 2026-12-21 10:57:26 MSK
+============================================
+bet-odds-replica-seed.sql: OK
+master-snapshot-gtid.txt: OK
+master-snapshot-row-counts.tsv: OK
+[1/60] IO=Yes SQL=Yes LAG=0 IO_ERR=0 SQL_ERR=0
+*************************** 1. row ***************************
+             Replica_IO_State: Waiting for source to send event
+                  Source_Host: 192.168.144.11
+                  Source_User: repl
+                  Source_Port: 3306
+                Connect_Retry: 5
+              Source_Log_File: mysql-bin.000001
+          Read_Source_Log_Pos: 94112
+               Relay_Log_File: relay-log.000002
+                Relay_Log_Pos: 422
+        Relay_Source_Log_File: mysql-bin.000001
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+              Replicate_Do_DB: 
+          Replicate_Ignore_DB: 
+           Replicate_Do_Table: bet_odds.bookmaker,bet_odds.competition,bet_odds.market,bet_odds.odds,bet_odds.outcome
+       Replicate_Ignore_Table: 
+      Replicate_Wild_Do_Table: 
+  Replicate_Wild_Ignore_Table: 
+                   Last_Errno: 0
+                   Last_Error: 
+                 Skip_Counter: 0
+          Exec_Source_Log_Pos: 94112
+              Relay_Log_Space: 627
+              Until_Condition: None
+               Until_Log_File: 
+                Until_Log_Pos: 0
+           Source_SSL_Allowed: Yes
+           Source_SSL_CA_File: /etc/mysql/otus-master-ca.pem
+           Source_SSL_CA_Path: 
+              Source_SSL_Cert: 
+            Source_SSL_Cipher: 
+               Source_SSL_Key: 
+        Seconds_Behind_Source: 0
+Source_SSL_Verify_Server_Cert: No
+                Last_IO_Errno: 0
+                Last_IO_Error: 
+               Last_SQL_Errno: 0
+               Last_SQL_Error: 
+  Replicate_Ignore_Server_Ids: 
+             Source_Server_Id: 1
+                  Source_UUID: fd65f9fa-fd13-11f1-bad8-080027440101
+             Source_Info_File: mysql.slave_master_info
+                    SQL_Delay: 0
+          SQL_Remaining_Delay: NULL
+    Replica_SQL_Running_State: waiting for handler commit
+           Source_Retry_Count: 10
+                  Source_Bind: 
+      Last_IO_Error_Timestamp: 
+     Last_SQL_Error_Timestamp: 
+               Source_SSL_Crl: 
+           Source_SSL_Crlpath: 
+           Retrieved_Gtid_Set: 
+            Executed_Gtid_Set: fd65f9fa-fd13-11f1-bad8-080027440101:1-38
+                Auto_Position: 1
+         Replicate_Rewrite_DB: 
+                 Channel_Name: 
+           Source_TLS_Version: TLSv1.2,TLSv1.3
+       Source_public_key_path: 
+        Get_Source_public_key: 0
+            Network_Namespace: 
+[SUCCESS] GTID replication started
+[SUCCESS] GTID replication started
+[PASS] 06-start-replication
+
+========== 8/10 REPLICATION AND MYSQL RESTART TESTS ==========
+
+============================================
+RUNNING: 08-test-replication
+Script: 08-test-replication.sh
+Started: 2026-12-21 10:57:28 MSK
+============================================
+========== 1/12 SYSTEM CHECK ==========
+active
+mysqld is alive
+[OK] Master server ID
+[OK] Master GTID
+[OK] Master binlog format
+[OK] Replica server ID
+[OK] Replica write protection
+
+========== 2/12 REPLICATION PRECHECK ==========
+*************************** 1. row ***************************
+             Replica_IO_State: Waiting for source to send event
+                  Source_Host: 192.168.144.11
+                  Source_User: repl
+                  Source_Port: 3306
+                Connect_Retry: 5
+              Source_Log_File: mysql-bin.000001
+          Read_Source_Log_Pos: 94112
+               Relay_Log_File: relay-log.000002
+                Relay_Log_Pos: 422
+        Relay_Source_Log_File: mysql-bin.000001
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+              Replicate_Do_DB: 
+          Replicate_Ignore_DB: 
+           Replicate_Do_Table: bet_odds.bookmaker,bet_odds.competition,bet_odds.market,bet_odds.odds,bet_odds.outcome
+       Replicate_Ignore_Table: 
+      Replicate_Wild_Do_Table: 
+  Replicate_Wild_Ignore_Table: 
+                   Last_Errno: 0
+                   Last_Error: 
+                 Skip_Counter: 0
+          Exec_Source_Log_Pos: 94112
+              Relay_Log_Space: 627
+              Until_Condition: None
+               Until_Log_File: 
+                Until_Log_Pos: 0
+           Source_SSL_Allowed: Yes
+           Source_SSL_CA_File: /etc/mysql/otus-master-ca.pem
+           Source_SSL_CA_Path: 
+              Source_SSL_Cert: 
+            Source_SSL_Cipher: 
+               Source_SSL_Key: 
+        Seconds_Behind_Source: 0
+Source_SSL_Verify_Server_Cert: No
+                Last_IO_Errno: 0
+                Last_IO_Error: 
+               Last_SQL_Errno: 0
+               Last_SQL_Error: 
+  Replicate_Ignore_Server_Ids: 
+             Source_Server_Id: 1
+                  Source_UUID: fd65f9fa-fd13-11f1-bad8-080027440101
+             Source_Info_File: mysql.slave_master_info
+                    SQL_Delay: 0
+          SQL_Remaining_Delay: NULL
+    Replica_SQL_Running_State: Replica has read all relay log; waiting for more updates
+           Source_Retry_Count: 10
+                  Source_Bind: 
+      Last_IO_Error_Timestamp: 
+     Last_SQL_Error_Timestamp: 
+               Source_SSL_Crl: 
+           Source_SSL_Crlpath: 
+           Retrieved_Gtid_Set: 
+            Executed_Gtid_Set: fd65f9fa-fd13-11f1-bad8-080027440101:1-38
+                Auto_Position: 1
+         Replicate_Rewrite_DB: 
+                 Channel_Name: 
+           Source_TLS_Version: TLSv1.2,TLSv1.3
+       Source_public_key_path: 
+        Get_Source_public_key: 0
+            Network_Namespace: 
+[OK] Replica IO thread
+[OK] Replica SQL thread
+[OK] Replica IO errors
+[OK] Replica SQL errors
+[OK] GTID auto-positioning
+[OK] Replication TLS enabled
+Target GTID: fd65f9fa-fd13-11f1-bad8-080027440101:1-38
+[OK] GTID transaction processed
+[OK] Replication is operational
+
+========== 3/12 TEST IDENTIFIER CHECK ==========
+bookmaker	CREATE TABLE `bookmaker` (\n  `id` int NOT NULL AUTO_INCREMENT,\n  `bookmaker_name` varchar(255) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `bookmaker_bookmaker_name` (`bookmaker_name`)\n) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb3
+events_on_demand	CREATE TABLE `events_on_demand` (\n  `betway_event_id` int DEFAULT NULL,\n  `unibet_event_id` int DEFAULT NULL,\n  `bwin_event_id` int DEFAULT NULL,\n  `live` tinyint DEFAULT NULL,\n  `active` tinyint DEFAULT NULL,\n  `id` int NOT NULL AUTO_INCREMENT,\n  `sortname` varchar(255) DEFAULT NULL,\n  `ladbrokes_event_id` int DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `betway_event_id_UNIQUE` (`betway_event_id`),\n  UNIQUE KEY `unibet_event_id_UNIQUE` (`unibet_event_id`),\n  UNIQUE KEY `bwin_event_id_UNIQUE` (`bwin_event_id`)\n) ENGINE=InnoDB AUTO_INCREMENT=59 DEFAULT CHARSET=latin1
+[OK] Master test identifier available
+[OK] Excluded table test identifier available
+[OK] Replica test identifier available
+
+========== 4/12 INITIAL DATA CHECKSUMS ==========
+bet_odds.bookmaker	456574025
+bet_odds.competition	2935051269
+bet_odds.market	1275269089
+bet_odds.odds	2019310135
+bet_odds.outcome	2959389102
+--- Initial AUTO_INCREMENT ---
+bookmaker	7
+events_on_demand	59
+[OK] Initial table checksums match
+
+========== 5/12 INSERT REPLICATION TEST ==========
+--- Master ---
+-440044	OTUS_REPLICATION_TEST_044
+Target GTID: fd65f9fa-fd13-11f1-bad8-080027440101:1-39
+[OK] GTID transaction processed
+--- Replica ---
+-440044	OTUS_REPLICATION_TEST_044
+[OK] INSERT replicated
+[PASS] INSERT successfully replicated
+
+========== 6/12 UPDATE REPLICATION TEST ==========
+--- Master ---
+-440044	OTUS_REPLICATION_UPDATED_044
+Target GTID: fd65f9fa-fd13-11f1-bad8-080027440101:1-40
+[OK] GTID transaction processed
+--- Replica ---
+-440044	OTUS_REPLICATION_UPDATED_044
+[OK] UPDATE replicated
+[PASS] UPDATE successfully replicated
+
+========== 7/12 DELETE REPLICATION TEST ==========
+Target GTID: fd65f9fa-fd13-11f1-bad8-080027440101:1-41
+[OK] GTID transaction processed
+[OK] Master test record removed
+[OK] Replica test record removed
+[PASS] DELETE successfully replicated
+
+========== 8/12 EXCLUDED TABLE TEST ==========
+--- Master excluded table ---
+-440044	OTUS_REPLICATION_TEST_044
+[OK] Excluded test record created on Master
+Target GTID: fd65f9fa-fd13-11f1-bad8-080027440101:1-42
+[OK] GTID transaction processed
+[OK] Excluded objects absent on Replica
+[OK] Replica IO thread
+[OK] Replica SQL thread
+[OK] Replica IO errors
+[OK] Replica SQL errors
+[OK] GTID auto-positioning
+[OK] Replication TLS enabled
+[PASS] Excluded table was not replicated
+Target GTID: fd65f9fa-fd13-11f1-bad8-080027440101:1-43
+[OK] GTID transaction processed
+[OK] Excluded test record removed
+
+========== 9/12 REPLICA WRITE PROTECTION ==========
+[OK] Read Only enabled
+[OK] Super Read Only enabled
+ERROR 1290 (HY000) at line 2: The MySQL server is running with the --super-read-only option so it cannot execute this statement
+[PASS] Direct write to Replica rejected
+
+========== 10/12 FINAL DATA INTEGRITY ==========
+[OK] Excluded table checksum preserved
+[OK] AUTO_INCREMENT values preserved
+--- Final checksums ---
+bet_odds.bookmaker	456574025
+bet_odds.competition	2935051269
+bet_odds.market	1275269089
+bet_odds.odds	2019310135
+bet_odds.outcome	2959389102
+[PASS] All replicated table checksums match
+[PASS] Original data preserved
+
+========== 11/12 FINAL GTID AND TLS STATUS ==========
+Target GTID: fd65f9fa-fd13-11f1-bad8-080027440101:1-43
+[OK] GTID transaction processed
+Master GTID:  fd65f9fa-fd13-11f1-bad8-080027440101:1-43
+Replica GTID: fd65f9fa-fd13-11f1-bad8-080027440101:1-43
+[OK] No missing GTID transactions
+[OK] No unexpected Replica GTID transactions
+Ssl_cipher	TLS_AES_128_GCM_SHA256
+Ssl_version	TLSv1.3
+[PASS] Actual replication TLS verified
+[PASS] GTID sets match
+
+========== 12/12 FINAL REPLICATION STATUS ==========
+Target GTID: fd65f9fa-fd13-11f1-bad8-080027440101:1-43
+[OK] GTID transaction processed
+[OK] Replica IO thread
+[OK] Replica SQL thread
+[OK] Replica IO errors
+[OK] Replica SQL errors
+[OK] GTID auto-positioning
+[OK] Replication TLS enabled
+[1/15] Replication lag: 0
+*************************** 1. row ***************************
+             Replica_IO_State: Waiting for source to send event
+                  Source_Host: 192.168.144.11
+                  Source_User: repl
+                  Source_Port: 3306
+                Connect_Retry: 5
+              Source_Log_File: mysql-bin.000001
+          Read_Source_Log_Pos: 95795
+               Relay_Log_File: relay-log.000002
+                Relay_Log_Pos: 2105
+        Relay_Source_Log_File: mysql-bin.000001
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+              Replicate_Do_DB: 
+          Replicate_Ignore_DB: 
+           Replicate_Do_Table: bet_odds.bookmaker,bet_odds.competition,bet_odds.market,bet_odds.odds,bet_odds.outcome
+       Replicate_Ignore_Table: 
+      Replicate_Wild_Do_Table: 
+  Replicate_Wild_Ignore_Table: 
+                   Last_Errno: 0
+                   Last_Error: 
+                 Skip_Counter: 0
+          Exec_Source_Log_Pos: 95795
+              Relay_Log_Space: 2310
+              Until_Condition: None
+               Until_Log_File: 
+                Until_Log_Pos: 0
+           Source_SSL_Allowed: Yes
+           Source_SSL_CA_File: /etc/mysql/otus-master-ca.pem
+           Source_SSL_CA_Path: 
+              Source_SSL_Cert: 
+            Source_SSL_Cipher: 
+               Source_SSL_Key: 
+        Seconds_Behind_Source: 0
+Source_SSL_Verify_Server_Cert: No
+                Last_IO_Errno: 0
+                Last_IO_Error: 
+               Last_SQL_Errno: 0
+               Last_SQL_Error: 
+  Replicate_Ignore_Server_Ids: 
+             Source_Server_Id: 1
+                  Source_UUID: fd65f9fa-fd13-11f1-bad8-080027440101
+             Source_Info_File: mysql.slave_master_info
+                    SQL_Delay: 0
+          SQL_Remaining_Delay: NULL
+    Replica_SQL_Running_State: Replica has read all relay log; waiting for more updates
+           Source_Retry_Count: 10
+                  Source_Bind: 
+      Last_IO_Error_Timestamp: 
+     Last_SQL_Error_Timestamp: 
+               Source_SSL_Crl: 
+           Source_SSL_Crlpath: 
+           Retrieved_Gtid_Set: fd65f9fa-fd13-11f1-bad8-080027440101:39-43
+            Executed_Gtid_Set: fd65f9fa-fd13-11f1-bad8-080027440101:1-43
+                Auto_Position: 1
+         Replicate_Rewrite_DB: 
+                 Channel_Name: 
+           Source_TLS_Version: TLSv1.2,TLSv1.3
+       Source_public_key_path: 
+        Get_Source_public_key: 0
+            Network_Namespace: 
+--- Master tables ---
+bookmaker	BASE TABLE
+competition	BASE TABLE
+events_on_demand	BASE TABLE
+market	BASE TABLE
+odds	BASE TABLE
+outcome	BASE TABLE
+v_same_event	VIEW
+--- Replica tables ---
+bookmaker	BASE TABLE
+competition	BASE TABLE
+market	BASE TABLE
+odds	BASE TABLE
+outcome	BASE TABLE
+bookmaker	4
+competition	335
+market	7
+odds	345
+outcome	15
+
+============================================
+[SUCCESS] ALL REPLICATION TESTS PASSED
+============================================
+Master: 192.168.144.11
+Replica: 192.168.144.12
+Database: bet_odds
+INSERT replication: PASSED
+UPDATE replication: PASSED
+DELETE replication: PASSED
+Table filtering: PASSED
+Replica write protection: PASSED
+Table checksums: MATCH
+Original data: PRESERVED
+Original rows: 706
+AUTO_INCREMENT values: PRESERVED
+Test records: REMOVED
+GTID consistency: VERIFIED
+GTID: fd65f9fa-fd13-11f1-bad8-080027440101:1-43
+Replication TLS version: TLSv1.3
+Replication TLS cipher: TLS_AES_128_GCM_SHA256
+Replication lag: 0 seconds
+Replication errors: NONE
+Script: /root/otus-mysql044-project/scripts/08-test-replication.sh
+Log: /root/otus-mysql044-project/logs/mysql-test-master-08-replication-tests-fixed.log
+Finished: 2026-12-21 07:57:34 UTC
+Elapsed: 6 seconds
+============================================
+[SUCCESS] ALL REPLICATION TESTS PASSED
+[PASS] 08-test-replication
+
+============================================
+RUNNING: 09-test-restart
+Script: 09-test-restart.sh
+Started: 2026-12-21 10:57:34 MSK
+============================================
+========== 1/10 SYSTEM PRECHECK ==========
+active
+enabled
+mysqld is alive
+active
+enabled
+mysqld is alive
+[OK] Master server ID
+[OK] Replica server ID
+[OK] Master GTID
+[OK] Replica GTID
+[OK] Replica write protection
+Target GTID: fd65f9fa-fd13-11f1-bad8-080027440101:1-43
+[001/120] IO=Yes SQL=Yes LAG=0 IO_ERR=0 SQL_ERR=0 Elapsed=0s
+[002/120] IO=Yes SQL=Yes LAG=0 IO_ERR=0 SQL_ERR=0 Elapsed=2s
+[003/120] IO=Yes SQL=Yes LAG=0 IO_ERR=0 SQL_ERR=0 Elapsed=3s
+[OK] Replication recovered automatically
+[OK] Three consecutive healthy checks
+
+========== 2/10 SAVE INITIAL STATE ==========
+[OK] Initial GTID consistency
+Initial GTID: fd65f9fa-fd13-11f1-bad8-080027440101:1-43
+Master PID before:  3072
+Replica PID before: 3183
+bet_odds.bookmaker	456574025
+bet_odds.competition	2935051269
+bet_odds.market	1275269089
+bet_odds.odds	2019310135
+bet_odds.outcome	2959389102
+[OK] Initial data integrity verified
+
+========== 3/10 RESTART MASTER MYSQL ==========
+Restarting MySQL on mysql-test-master...
+active
+mysqld is alive
+Master PID before: 3072
+Master PID after:  3704
+[PASS] Master MySQL restarted
+
+========== 4/10 RECOVERY AFTER MASTER RESTART ==========
+Target GTID: fd65f9fa-fd13-11f1-bad8-080027440101:1-43
+[001/120] IO=Connecting SQL=Yes LAG=NULL IO_ERR=2003 SQL_ERR=0 Elapsed=0s
+[002/120] IO=Yes SQL=Yes LAG=0 IO_ERR=0 SQL_ERR=0 Elapsed=2s
+[003/120] IO=Yes SQL=Yes LAG=0 IO_ERR=0 SQL_ERR=0 Elapsed=3s
+[004/120] IO=Yes SQL=Yes LAG=0 IO_ERR=0 SQL_ERR=0 Elapsed=4s
+[OK] Replication recovered automatically
+[OK] Three consecutive healthy checks
+[OK] Master UUID preserved
+[OK] Master GTID preserved
+[PASS] Replication recovered after Master restart
+
+========== 5/10 RESTART REPLICA MYSQL ==========
+Restarting MySQL on mysql-test-replica...
+active
+mysqld is alive
+Replica PID before: 3183
+Replica PID after:  6341
+[PASS] Replica MySQL restarted
+
+========== 6/10 REPLICA AUTOSTART ==========
+Target GTID: fd65f9fa-fd13-11f1-bad8-080027440101:1-43
+[001/120] IO=Yes SQL=Yes LAG=0 IO_ERR=0 SQL_ERR=0 Elapsed=0s
+[002/120] IO=Yes SQL=Yes LAG=0 IO_ERR=0 SQL_ERR=0 Elapsed=2s
+[003/120] IO=Yes SQL=Yes LAG=0 IO_ERR=0 SQL_ERR=0 Elapsed=3s
+[OK] Replication recovered automatically
+[OK] Three consecutive healthy checks
+[PASS] Replica IO thread started automatically
+[PASS] Replica SQL thread started automatically
+[PASS] No manual START REPLICA required
+
+========== 7/10 GTID AND CONFIGURATION ==========
+Initial GTID: fd65f9fa-fd13-11f1-bad8-080027440101:1-43
+Master GTID:  fd65f9fa-fd13-11f1-bad8-080027440101:1-43
+Replica GTID: fd65f9fa-fd13-11f1-bad8-080027440101:1-43
+[OK] Master GTID unchanged
+[OK] Replica GTID matches Master
+[OK] Master GTID enabled
+[OK] Replica GTID enabled
+[OK] Replica Read Only preserved
+[OK] Replica Super Read Only preserved
+[OK] All five replication filters preserved
+bet_odds.bookmaker
+bet_odds.competition
+bet_odds.market
+bet_odds.odds
+bet_odds.outcome
+
+========== 8/10 DATA INTEGRITY AFTER RESTART ==========
+--- Final checksums ---
+bet_odds.bookmaker	456574025
+bet_odds.competition	2935051269
+bet_odds.market	1275269089
+bet_odds.odds	2019310135
+bet_odds.outcome	2959389102
+[OK] Exactly five tables on Replica
+bookmaker	4
+competition	335
+market	7
+odds	345
+outcome	15
+[OK] All original replicated rows preserved
+[PASS] Data integrity after restart verified
+
+========== 9/10 TLS VERIFICATION ==========
+Ssl_cipher	TLS_AES_128_GCM_SHA256
+Ssl_version	TLSv1.3
+[PASS] TLS encryption recovered automatically
+
+========== 10/10 FINAL ACCEPTANCE ==========
+*************************** 1. row ***************************
+             Replica_IO_State: Waiting for source to send event
+                  Source_Host: 192.168.144.11
+                  Source_User: repl
+                  Source_Port: 3306
+                Connect_Retry: 5
+              Source_Log_File: mysql-bin.000002
+          Read_Source_Log_Pos: 198
+               Relay_Log_File: relay-log.000005
+                Relay_Log_Pos: 375
+        Relay_Source_Log_File: mysql-bin.000002
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+              Replicate_Do_DB: 
+          Replicate_Ignore_DB: 
+           Replicate_Do_Table: bet_odds.bookmaker,bet_odds.competition,bet_odds.market,bet_odds.odds,bet_odds.outcome
+       Replicate_Ignore_Table: 
+      Replicate_Wild_Do_Table: 
+  Replicate_Wild_Ignore_Table: 
+                   Last_Errno: 0
+                   Last_Error: 
+                 Skip_Counter: 0
+          Exec_Source_Log_Pos: 198
+              Relay_Log_Space: 580
+              Until_Condition: None
+               Until_Log_File: 
+                Until_Log_Pos: 0
+           Source_SSL_Allowed: Yes
+           Source_SSL_CA_File: /etc/mysql/otus-master-ca.pem
+           Source_SSL_CA_Path: 
+              Source_SSL_Cert: 
+            Source_SSL_Cipher: 
+               Source_SSL_Key: 
+        Seconds_Behind_Source: 0
+Source_SSL_Verify_Server_Cert: No
+                Last_IO_Errno: 0
+                Last_IO_Error: 
+               Last_SQL_Errno: 0
+               Last_SQL_Error: 
+  Replicate_Ignore_Server_Ids: 
+             Source_Server_Id: 1
+                  Source_UUID: fd65f9fa-fd13-11f1-bad8-080027440101
+             Source_Info_File: mysql.slave_master_info
+                    SQL_Delay: 0
+          SQL_Remaining_Delay: NULL
+    Replica_SQL_Running_State: Replica has read all relay log; waiting for more updates
+           Source_Retry_Count: 10
+                  Source_Bind: 
+      Last_IO_Error_Timestamp: 
+     Last_SQL_Error_Timestamp: 
+               Source_SSL_Crl: 
+           Source_SSL_Crlpath: 
+           Retrieved_Gtid_Set: 
+            Executed_Gtid_Set: fd65f9fa-fd13-11f1-bad8-080027440101:1-43
+                Auto_Position: 1
+         Replicate_Rewrite_DB: 
+                 Channel_Name: 
+           Source_TLS_Version: TLSv1.2,TLSv1.3
+       Source_public_key_path: 
+        Get_Source_public_key: 0
+            Network_Namespace: 
+[OK] Correct replication source
+[OK] Correct source UUID
+[OK] Replica IO thread
+[OK] Replica SQL thread
+[OK] No IO errors
+[OK] No SQL errors
+[OK] Zero replication lag
+[OK] GTID auto-positioning
+[OK] TLS enabled
+--- Master service status ---
+ActiveState=active
+SubState=running
+UnitFileState=enabled
+ActiveEnterTimestamp=Mon 2026-12-21 07:57:51 UTC
+MainPID=3704
+--- Replica service status ---
+ActiveState=active
+SubState=running
+UnitFileState=enabled
+ActiveEnterTimestamp=Mon 2026-12-21 07:58:00 UTC
+MainPID=6341
+
+============================================
+[SUCCESS] MYSQL RESTART TEST PASSED
+============================================
+Master: 192.168.144.11
+Replica: 192.168.144.12
+Master restart: PASSED
+Replica restart: PASSED
+Automatic replication recovery: PASSED
+Manual START REPLICA: NOT REQUIRED
+GTID consistency: VERIFIED
+GTID: fd65f9fa-fd13-11f1-bad8-080027440101:1-43
+Replication filters: PRESERVED
+Original rows: 706
+Table checksums: MATCH
+Original data: PRESERVED
+Read Only: ON
+Super Read Only: ON
+TLS version: TLSv1.3
+TLS cipher: TLS_AES_128_GCM_SHA256
+Replication lag: 0 seconds
+Replication errors: NONE
+Master service: ACTIVE
+Replica service: ACTIVE
+MySQL autostart: ENABLED ON BOTH SERVERS
+Script: /root/otus-mysql044-project/scripts/09-test-restart.sh
+Log: /root/otus-mysql044-project/logs/mysql-test-master-09-restart-test.log
+Finished: 2026-12-21 07:58:06 UTC
+Elapsed: 31 seconds
+============================================
+[SUCCESS] MYSQL RESTART TEST PASSED
+[PASS] 09-test-restart
+
+========== 9/10 FULL VM REBOOT TEST ==========
+GTID before reboot: fd65f9fa-fd13-11f1-bad8-080027440101:1-43
+[1/120] Waiting for VM reboot on port 22441
+[2/120] Waiting for VM reboot on port 22441
+[3/120] Waiting for VM reboot on port 22441
+[4/120] Waiting for VM reboot on port 22441
+[5/120] Waiting for VM reboot on port 22441
+[OK] New boot ID: 77ad3d72-4ed0-4ec1-8130-60a48251220c
+[OK] New boot ID: e0468b06-bcc8-4546-a5a3-e6354f65bd15
+[1/60] IO=Yes SQL=Yes LAG=0 IO_ERR=0 SQL_ERR=0
+bet_odds.bookmaker	456574025
+bet_odds.competition	2935051269
+bet_odds.market	1275269089
+bet_odds.odds	2019310135
+bet_odds.outcome	2959389102
+enabled
+active
+RTNETLINK answers: Permission denied
+RTNETLINK answers: Permission denied
+enabled
+active
+RTNETLINK answers: Permission denied
+RTNETLINK answers: Permission denied
+[PASS] Full VM reboot
+[PASS] Automatic GTID replication recovery
+[PASS] Data checksums preserved
+
+========== 10/10 COLLECT EVIDENCE AND VERIFY PHYSICAL LAB ==========
+configs/master/99-otus-master.cnf: OK
+configs/master/mysqld.cnf: OK
+configs/replica/99-otus-replica.cnf: OK
+configs/replica/mysqld.cnf: OK
+scripts/01-install-mysql.sh: OK
+scripts/02-configure-master.sh: OK
+scripts/03-import-database.sh: OK
+scripts/04-configure-replica.sh: OK
+scripts/05-create-and-transfer-snapshot.sh: OK
+scripts/06-start-replication.sh: OK
+scripts/08-test-replication.sh: OK
+scripts/09-test-restart.sh: OK
+sql/bet.dmp: OK
+sql/bet-mysql84.sql: OK
+[OK] Results collected: master
+configs/master/99-otus-master.cnf: OK
+configs/master/mysqld.cnf: OK
+configs/replica/99-otus-replica.cnf: OK
+configs/replica/mysqld.cnf: OK
+scripts/01-install-mysql.sh: OK
+scripts/02-configure-master.sh: OK
+scripts/03-import-database.sh: OK
+scripts/04-configure-replica.sh: OK
+scripts/05-create-and-transfer-snapshot.sh: OK
+scripts/06-start-replication.sh: OK
+scripts/08-test-replication.sh: OK
+scripts/09-test-restart.sh: OK
+sql/bet.dmp: OK
+sql/bet-mysql84.sql: OK
+[OK] Results collected: replica
+active
+mysqld is alive
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+        Seconds_Behind_Source: 0
+                Last_IO_Errno: 0
+               Last_SQL_Errno: 0
+
+--- Test results ---
+01-master-install	PASS	43s
+01-replica-install	PASS	41s
+02-configure-master	PASS	4s
+03-import-database	PASS	3s
+04-configure-replica	PASS	3s
+05-create-and-transfer-snapshot	PASS	1s
+06-start-replication	PASS	2s
+08-test-replication	PASS	6s
+09-test-restart	PASS	32s
+10-full-vm-reboot	PASS
+
+--- Running virtual machines ---
+"otus-dynamic-web" {008b7f42-c7ae-41d7-8387-b0873a1eb0a1}
+"mysql-test-master" {cb42e160-1cd0-4e7a-89eb-3b7a5e134f0b}
+"mysql-test-replica" {879109a8-4a46-4ae2-84a1-8bf4964099ff}
+
+============================================
+[SUCCESS] FULL MYSQL INTEGRATION TEST PASSED
+============================================
+Operating system: Ubuntu 26.04.1 LTS
+MySQL: 8.4.13-0ubuntu0.26.04.1
+Deployment scripts: PASSED
+GTID replication: PASSED
+TLS replication: PASSED
+Data integrity: PASSED
+Replication filters: PASSED
+MySQL restart: PASSED
+Full VM reboot: PASSED
+Automatic recovery: PASSED
+Script checksums: VERIFIED
+Physical Master GTID: UNCHANGED
+Clean VM snapshots: PRESERVED
+Results: /root/otus-mysql044-vm-test/test-results/run-20261221-105546
+Finished: 2026-12-21 10:58:37 MSK
+Elapsed: 171 seconds
+============================================

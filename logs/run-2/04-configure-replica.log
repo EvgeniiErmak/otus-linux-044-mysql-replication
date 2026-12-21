@@ -1,0 +1,4 @@
+    inet 192.168.144.12/24 brd 192.168.144.255 scope global lab0
+FILTER_NAME	FILTER_RULE	CONFIGURED_BY
+REPLICATE_DO_TABLE	bet_odds.bookmaker,bet_odds.competition,bet_odds.market,bet_odds.odds,bet_odds.outcome	STARTUP_OPTIONS
+[SUCCESS] Replica configured

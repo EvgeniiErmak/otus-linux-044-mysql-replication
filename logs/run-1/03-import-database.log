@@ -1,0 +1,16 @@
+Tables_in_bet_odds	Table_type
+bookmaker	BASE TABLE
+competition	BASE TABLE
+events_on_demand	BASE TABLE
+market	BASE TABLE
+odds	BASE TABLE
+outcome	BASE TABLE
+v_same_event	VIEW
+table_name	row_count
+bookmaker	4
+competition	335
+events_on_demand	58
+market	7
+odds	345
+outcome	15
+[SUCCESS] Database imported
